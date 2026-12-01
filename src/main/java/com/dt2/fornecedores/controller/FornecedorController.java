@@ -2,6 +2,7 @@ package com.dt2.fornecedores.controller;
 
 import com.dt2.fornecedores.model.Fornecedores;
 import com.dt2.fornecedores.repositories.FornecedorRepository;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public class FornecedorController {
     }
 
     @PostMapping
-    public Fornecedores criar(@RequestBody Fornecedores f){
+    public Fornecedores criar(@Valid @RequestBody Fornecedores f){
         try{
             return repository.save(f);
         }catch (Exception e){
@@ -29,12 +30,12 @@ public class FornecedorController {
     }
 
     @DeleteMapping("/{id}")
-    public void deletar(@PathVariable int id){
+    public void deletar(@Valid @PathVariable int id){
         repository.deleteById(id);
     }
 
     @PutMapping("/{id}")
-    public void atualizar(@PathVariable int id, @RequestBody Fornecedores popo){
+    public void atualizar(@Valid @PathVariable int id, @RequestBody Fornecedores popo){
         Fornecedores fornecedores = repository.getReferenceById(id);
         fornecedores.setCnpj(popo.getCnpj());
         fornecedores.setEmailCorporativo(popo.getEmailCorporativo());
